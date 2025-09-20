@@ -8,6 +8,14 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Loading Screen -->
+  <div id="loader" class="loader" aria-hidden="false">
+    <div class="loader-inner">
+      <div class="spinner"></div>
+      <h2>Loading DevOps Mastery...</h2>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
@@ -35,6 +43,7 @@
   </header>
 
   <main>
+    <!-- Hero Section -->
     <section class="hero container">
       <div class="hero-left">
         <h2>Master Kubernetes — one milestone at a time</h2>
@@ -60,7 +69,6 @@
 
       <div class="hero-right" aria-hidden="true">
         <div class="card-illustration">
-          <!-- decorative animated SVG -->
           <svg viewBox="0 0 600 400" class="illu-svg">
             <defs>
               <linearGradient id="lg" x1="0" x2="1">
@@ -82,13 +90,12 @@
       </div>
     </section>
 
+    <!-- Roadmap Section -->
     <section id="roadmap" class="roadmap container">
       <h3 class="section-title">Roadmap — DevOps Mastery with Kubernetes</h3>
       <p class="section-sub">Click a milestone to read its description, mark it complete, and see suggested resources.</p>
 
-      <div class="timeline" role="list" id="timeline">
-        <!-- Each milestone is populated in JS for clarity & maintainability -->
-      </div>
+      <div class="timeline" role="list" id="timeline"></div>
 
       <div class="timeline-footer">
         <div class="progress-track" aria-hidden="true">
@@ -100,13 +107,13 @@
       </div>
     </section>
 
+    <!-- Resources Section -->
     <section class="resources container">
       <h3 class="section-title">Selected Resources</h3>
-      <div class="resource-grid" id="resource-grid" aria-live="polite">
-        <!-- resource cards inserted via JavaScript -->
-      </div>
+      <div class="resource-grid" id="resource-grid" aria-live="polite"></div>
     </section>
 
+    <!-- CTA Band -->
     <section class="cta-band">
       <div class="container">
         <div>
@@ -125,6 +132,7 @@
     </div>
   </footer>
 
+  <!-- Modal -->
   <div id="milestone-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
     <div class="modal-content">
       <button class="modal-close" id="modal-close" aria-label="Close dialog">✕</button>

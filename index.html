@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DevOps Mastery — Kubernetes Roadmap</title>
+  <meta name="description" content="A bright, elegant roadmap for DevOps Mastery using Kubernetes — milestones, timeline, resources and interactive progress." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#ff8a00"/>
+              <stop offset="1" stop-color="#e52e71"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="45" fill="url(#g1)"/>
+          <text x="50%" y="56%" text-anchor="middle" fill="#fff" font-weight="700" font-size="28" font-family="Inter, system-ui, sans-serif">K8S</text>
+        </svg>
+        <div>
+          <h1>DevOps Mastery</h1>
+          <p class="tag">Kubernetes Roadmap • Build → Scale → Secure</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button id="theme-toggle" aria-label="Toggle theme">🌞</button>
+        <a class="cta" href="#roadmap">View Roadmap</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-left">
+        <h2>Master Kubernetes — one milestone at a time</h2>
+        <p class="lead">Follow a structured, hands-on roadmap covering fundamentals, cluster operations, CI/CD, networking, observability and security. Interactive milestones let you track progress and open resource cards for quick learning.</p>
+
+        <div class="quick-stats" role="list" aria-label="Quick roadmap stats">
+          <div role="listitem">
+            <strong id="completed-count">0</strong>
+            <span>Completed</span>
+          </div>
+          <div role="listitem">
+            <strong>8</strong>
+            <span>Milestones</span>
+          </div>
+          <div role="listitem">
+            <strong id="progress-percent">0%</strong>
+            <span>Progress</span>
+          </div>
+        </div>
+
+        <a class="btn btn-primary" href="#roadmap">Start Roadmap →</a>
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+        <div class="card-illustration">
+          <!-- decorative animated SVG -->
+          <svg viewBox="0 0 600 400" class="illu-svg">
+            <defs>
+              <linearGradient id="lg" x1="0" x2="1">
+                <stop offset="0" stop-color="#00b4d8"/>
+                <stop offset="1" stop-color="#7b2ff7"/>
+              </linearGradient>
+            </defs>
+            <rect x="10" y="10" width="580" height="380" rx="16" fill="white" opacity="0.06"/>
+            <g transform="translate(60,60)" class="floating">
+              <rect x="0" y="0" width="180" height="100" rx="10" fill="url(#lg)"/>
+              <rect x="40" y="30" width="100" height="50" rx="8" fill="#fff" opacity="0.12"/>
+            </g>
+            <g transform="translate(320,150)" class="floating-2">
+              <circle cx="0" cy="0" r="48" fill="#ffb4a2"/>
+              <circle cx="18" cy="-12" r="8" fill="#fff" opacity="0.12"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="roadmap container">
+      <h3 class="section-title">Roadmap — DevOps Mastery with Kubernetes</h3>
+      <p class="section-sub">Click a milestone to read its description, mark it complete, and see suggested resources.</p>
+
+      <div class="timeline" role="list" id="timeline">
+        <!-- Each milestone is populated in JS for clarity & maintainability -->
+      </div>
+
+      <div class="timeline-footer">
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+        </div>
+        <div class="controls">
+          <button id="reset-btn" class="btn">Reset Progress</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="resources container">
+      <h3 class="section-title">Selected Resources</h3>
+      <div class="resource-grid" id="resource-grid" aria-live="polite">
+        <!-- resource cards inserted via JavaScript -->
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div>
+          <h4>Ready to practice?</h4>
+          <p>Try spinning a local cluster with kind or k3s and follow the hands-on project at milestone 3.</p>
+        </div>
+        <a class="btn btn-accent" href="#roadmap">Practice Now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> DevOps Mastery • Built with ❤️ and Kubernetes vibes.</p>
+      <small>Accessibility-friendly colors, keyboard navigable interactive roadmap.</small>
+    </div>
+  </footer>
+
+  <div id="milestone-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Close dialog">✕</button>
+      <h4 id="modal-title"></h4>
+      <p id="modal-description"></p>
+      <h5>Suggested resources</h5>
+      <ul id="modal-resources"></ul>
+      <div class="modal-actions">
+        <button id="mark-complete" class="btn btn-primary">Mark as complete</button>
+        <button id="modal-close-2" class="btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

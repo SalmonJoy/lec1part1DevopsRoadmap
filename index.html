@@ -2,151 +2,368 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>DevOps Mastery — Kubernetes Roadmap</title>
-  <meta name="description" content="A bright, elegant roadmap for DevOps Mastery using Kubernetes — milestones, timeline, resources and interactive progress." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevOps Mastery Roadmap — Kubernetes Edition</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Loading Screen -->
-  <div id="loader" class="loader" aria-hidden="false">
-    <div class="loader-inner">
-      <div class="spinner"></div>
-      <h2>Loading DevOps Mastery...</h2>
-    </div>
+  <!-- Decorative animated background -->
+  <div class="bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid"></div>
   </div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
-          <defs>
-            <linearGradient id="g1" x1="0" x2="1">
-              <stop offset="0" stop-color="#ff8a00"/>
-              <stop offset="1" stop-color="#e52e71"/>
-            </linearGradient>
-          </defs>
-          <circle cx="50" cy="50" r="45" fill="url(#g1)"/>
-          <text x="50%" y="56%" text-anchor="middle" fill="#fff" font-weight="700" font-size="28" font-family="Inter, system-ui, sans-serif">K8S</text>
-        </svg>
-        <div>
-          <h1>DevOps Mastery</h1>
-          <p class="tag">Kubernetes Roadmap • Build → Scale → Secure</p>
-        </div>
-      </div>
-
-      <nav class="nav">
-        <button id="theme-toggle" aria-label="Toggle theme">🌞</button>
-        <a class="cta" href="#roadmap">View Roadmap</a>
-      </nav>
-    </div>
+  <header class="site-header" role="banner">
+    <a href="#" class="brand" aria-label="DevOps Mastery Home">
+      <span class="logo">
+        <!-- Simple logo: Kubernetes hex with D -->
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l24 14v30L32 61 8 47V17L32 3z" class="hex"></path><text x="32" y="40" text-anchor="middle" class="logo-text">D</text></svg>
+      </span>
+      <span class="brand-text">DevOps Mastery</span>
+    </a>
+    <nav class="site-nav" role="navigation" aria-label="Primary">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navList"><span class="sr-only">Toggle menu</span><div class="bars"></div></button>
+      <ul id="navList">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#tracks">Skill Tracks</a></li>
+        <li><a href="#milestones">Milestones</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <button id="themeToggle" class="theme-toggle" aria-pressed="false" title="Toggle theme">🌓</button>
   </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero container">
-      <div class="hero-left">
-        <h2>Master Kubernetes — one milestone at a time</h2>
-        <p class="lead">Follow a structured, hands-on roadmap covering fundamentals, cluster operations, CI/CD, networking, observability and security. Interactive milestones let you track progress and open resource cards for quick learning.</p>
-
-        <div class="quick-stats" role="list" aria-label="Quick roadmap stats">
-          <div role="listitem">
-            <strong id="completed-count">0</strong>
-            <span>Completed</span>
-          </div>
-          <div role="listitem">
-            <strong>8</strong>
-            <span>Milestones</span>
-          </div>
-          <div role="listitem">
-            <strong id="progress-percent">0%</strong>
-            <span>Progress</span>
-          </div>
-        </div>
-
-        <a class="btn btn-primary" href="#roadmap">Start Roadmap →</a>
+  <main id="hero" class="hero" role="main">
+    <div class="hero-inner">
+      <h1><span class="accent">DevOps</span> Mastery<br /><span class="sub">Kubernetes Roadmap</span></h1>
+      <p class="lead">
+        A clear, practical path from fundamentals to production-grade Kubernetes. Bright visuals, gentle animations, and an opinionated sequence built by practitioners.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="#roadmap">Explore Roadmap</a>
+        <a class="btn btn-ghost" href="#tracks">Pick a Track</a>
       </div>
-
-      <div class="hero-right" aria-hidden="true">
-        <div class="card-illustration">
-          <svg viewBox="0 0 600 400" class="illu-svg">
-            <defs>
-              <linearGradient id="lg" x1="0" x2="1">
-                <stop offset="0" stop-color="#00b4d8"/>
-                <stop offset="1" stop-color="#7b2ff7"/>
-              </linearGradient>
-            </defs>
-            <rect x="10" y="10" width="580" height="380" rx="16" fill="white" opacity="0.06"/>
-            <g transform="translate(60,60)" class="floating">
-              <rect x="0" y="0" width="180" height="100" rx="10" fill="url(#lg)"/>
-              <rect x="40" y="30" width="100" height="50" rx="8" fill="#fff" opacity="0.12"/>
-            </g>
-            <g transform="translate(320,150)" class="floating-2">
-              <circle cx="0" cy="0" r="48" fill="#ffb4a2"/>
-              <circle cx="18" cy="-12" r="8" fill="#fff" opacity="0.12"/>
-            </g>
-          </svg>
+      <div class="hero-stats" aria-label="Quick stats">
+        <div class="stat">
+          <div class="stat-number" data-count="8">0</div>
+          <div class="stat-label">Core Phases</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number" data-count="24">0</div>
+          <div class="stat-label">Milestones</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number" data-count="12">0</div>
+          <div class="stat-label">Weeks (Typical)</div>
         </div>
       </div>
-    </section>
-
-    <!-- Roadmap Section -->
-    <section id="roadmap" class="roadmap container">
-      <h3 class="section-title">Roadmap — DevOps Mastery with Kubernetes</h3>
-      <p class="section-sub">Click a milestone to read its description, mark it complete, and see suggested resources.</p>
-
-      <div class="timeline" role="list" id="timeline"></div>
-
-      <div class="timeline-footer">
-        <div class="progress-track" aria-hidden="true">
-          <div class="progress-bar" id="progress-bar" style="width:0%"></div>
-        </div>
-        <div class="controls">
-          <button id="reset-btn" class="btn">Reset Progress</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Resources Section -->
-    <section class="resources container">
-      <h3 class="section-title">Selected Resources</h3>
-      <div class="resource-grid" id="resource-grid" aria-live="polite"></div>
-    </section>
-
-    <!-- CTA Band -->
-    <section class="cta-band">
-      <div class="container">
-        <div>
-          <h4>Ready to practice?</h4>
-          <p>Try spinning a local cluster with kind or k3s and follow the hands-on project at milestone 3.</p>
-        </div>
-        <a class="btn btn-accent" href="#roadmap">Practice Now</a>
-      </div>
-    </section>
+    </div>
+    <div class="floating-kube" aria-hidden="true">
+      <!-- Minimal Kubernetes-like glyph -->
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" class="kube-ring"></circle><path d="M50 16 L62 50 L50 84 L38 50 Z" class="kube-sail"></path></svg>
+    </div>
+    <a href="#roadmap" class="scroll-indicator" aria-label="Scroll to roadmap"><span></span></a>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>© <span id="year"></span> DevOps Mastery • Built with ❤️ and Kubernetes vibes.</p>
-      <small>Accessibility-friendly colors, keyboard navigable interactive roadmap.</small>
+  <section id="roadmap" class="section roadmap" aria-labelledby="roadmap-title">
+    <div class="section-head">
+      <h2 id="roadmap-title">Roadmap Overview</h2>
+      <p>Follow these phases in order. Each phase lists goals, hands-on tasks, and typical duration.</p>
     </div>
-  </footer>
 
-  <!-- Modal -->
-  <div id="milestone-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
-    <div class="modal-content">
-      <button class="modal-close" id="modal-close" aria-label="Close dialog">✕</button>
-      <h4 id="modal-title"></h4>
-      <p id="modal-description"></p>
-      <h5>Suggested resources</h5>
-      <ul id="modal-resources"></ul>
-      <div class="modal-actions">
-        <button id="mark-complete" class="btn btn-primary">Mark as complete</button>
-        <button id="modal-close-2" class="btn">Close</button>
+    <ol class="timeline">
+      <!-- Phase 1 -->
+      <li class="timeline-item reveal">
+        <div class="dot"></div>
+        <div class="card">
+          <header>
+            <span class="badge">Phase 1</span>
+            <h3>Foundations: Linux · Git · Networking</h3>
+            <span class="eta">1–2 weeks</span>
+          </header>
+          <p>Master shell basics, files/permissions, services, systemd; get fluent with Git (branches, PRs, rebases); understand TCP/IP, DNS, HTTP, SSL/TLS.</p>
+          <ul class="chips">
+            <li>Linux CLI</li><li>Git Flow</li><li>SSH</li><li>HTTP/DNS</li>
+          </ul>
+          <footer><button class="more" data-target="f1">See tasks</button></footer>
+          <div id="f1" class="drawer">
+            <ul>
+              <li>Provision a Linux VM, secure with SSH keys.</li>
+              <li>Host a static site with Nginx + systemd service.</li>
+              <li>Create a Git repo; branch → PR → review → merge.</li>
+              <li>Packet trace: curl + tcpdump + openssl s_client.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <!-- Phase 2 -->
+      <li class="timeline-item reveal">
+        <div class="dot"></div>
+        <div class="card">
+          <header>
+            <span class="badge">Phase 2</span>
+            <h3>Containers: Docker & Images</h3>
+            <span class="eta">1–2 weeks</span>
+          </header>
+          <p>Build, tag, push images; multi-stage builds; basic security (non-root, minimal base); compose for local stacks.</p>
+          <ul class="chips">
+            <li>Dockerfile</li><li>Compose</li><li>Registry</li>
+          </ul>
+          <footer><button class="more" data-target="f2">See tasks</button></footer>
+          <div id="f2" class="drawer">
+            <ul>
+              <li>Containerize a web app with healthcheck.</li>
+              <li>Multi-stage image &lt; 120MB.</li>
+              <li>Run app + DB via docker compose.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <!-- Phase 3 -->
+      <li class="timeline-item reveal">
+        <div class="dot"></div>
+        <div class="card">
+          <header>
+            <span class="badge">Phase 3</span>
+            <h3>Kubernetes Core</h3>
+            <span class="eta">2–3 weeks</span>
+          </header>
+          <p>Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, Probes, and basic scheduling. Learn kubectl fluently.</p>
+          <ul class="chips">
+            <li>kubectl</li><li>Deployments</li><li>Ingress</li>
+          </ul>
+          <footer><button class="more" data-target="f3">See tasks</button></footer>
+          <div id="f3" class="drawer">
+            <ul>
+              <li>Minikube/kind cluster; deploy rolling updates.</li>
+              <li>Blue/Green via separate Deployments + Ingress.</li>
+              <li>Probes & resource requests/limits.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <!-- Phase 4 -->
+      <li class="timeline-item reveal">
+        <div class="dot"></div>
+        <div class="card">
+          <header>
+            <span class="badge">Phase 4</span>
+            <h3>CI/CD & GitOps</h3>
+            <span class="eta">1–2 weeks</span>
+          </header>
+          <p>Automate builds/tests; push to registry; deploy to cluster via pipelines or GitOps (Argo CD/Flux).</p>
+          <ul class="chips">
+            <li>CI Pipelines</li><li>GitOps</li><li>Argo CD</li>
+          </ul>
+          <footer><button class="more" data-target="f4">See tasks</button></footer>
+          <div id="f4" class="drawer">
+            <ul>
+              <li>Build & scan image on PR.</li>
+              <li>Auto-deploy on tag to dev namespace.</li>
+              <li>Argo CD sync strategy & rollback.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <!-- Phase 5 -->
+      <li class="timeline-item reveal">
+        <div class="dot"></div>
+        <div class="card">
+          <header>
+            <span class="badge">Phase 5</span>
+            <h3>Observability</h3>
+            <span class="eta">1 week</span>
+          </header>
+          <p>Metrics, logs, traces. Instrument apps; set SLOs and alerts; dashboards for saturation & errors.</p>
+          <ul class="chips">
+            <li>Prometheus</li><li>Grafana</li><li>OpenTelemetry</li>
+          </ul>
+          <footer><button class="more" data-target="f5">See tasks</button></footer>
+          <div id="f5" class="drawer">
+            <ul>
+              <li>Prometheus scraping & recording rules.</li>
+              <li>Grafana dashboards: latency, error rate.</li>
+              <li>Centralized logs; trace one request E2E.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <!-- Phase 6 -->
+      <li class="timeline-item reveal">
+        <div class="dot"></div>
+        <div class="card">
+          <header>
+            <span class="badge">Phase 6</span>
+            <h3>Security & Policy</h3>
+            <span class="eta">1 week</span>
+          </header>
+          <p>RBAC, NetworkPolicies, image scanning, secret management, and policy as code.</p>
+          <ul class="chips">
+            <li>RBAC</li><li>OPA/Gatekeeper</li><li>NetworkPolicy</li>
+          </ul>
+          <footer><button class="more" data-target="f6">See tasks</button></footer>
+          <div id="f6" class="drawer">
+            <ul>
+              <li>Namespace-scoped RBAC for teams.</li>
+              <li>Deny privileged containers policy.</li>
+              <li>Zero-trust ingress/egress rules.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <!-- Phase 7 -->
+      <li class="timeline-item reveal">
+        <div class="dot"></div>
+        <div class="card">
+          <header>
+            <span class="badge">Phase 7</span>
+            <h3>Stateful & Advanced K8s</h3>
+            <span class="eta">2 weeks</span>
+          </header>
+          <p>StatefulSets, StorageClasses, Operators, HPA/Autoscaling, and multi-cluster patterns.</p>
+          <ul class="chips">
+            <li>StatefulSet</li><li>HPA/VPA</li><li>Operators</li>
+          </ul>
+          <footer><button class="more" data-target="f7">See tasks</button></footer>
+          <div id="f7" class="drawer">
+            <ul>
+              <li>DB via StatefulSet + PVCs.</li>
+              <li>HPA by CPU + custom metrics.</li>
+              <li>Backup/restore strategy test.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <!-- Phase 8 -->
+      <li class="timeline-item reveal">
+        <div class="dot"></div>
+        <div class="card">
+          <header>
+            <span class="badge">Phase 8</span>
+            <h3>Portfolio & Interviews</h3>
+            <span class="eta">Ongoing</span>
+          </header>
+          <p>Document learnings, build a public repo, write postmortems, and practice scenarios.</p>
+          <ul class="chips">
+            <li>Case Studies</li><li>Runbooks</li><li>Mock Drills</li>
+          </ul>
+          <footer><button class="more" data-target="f8">See tasks</button></footer>
+          <div id="f8" class="drawer">
+            <ul>
+              <li>Public repo with IaC + K8s manifests.</li>
+              <li>Incident simulation & blameless postmortem.</li>
+              <li>Interview checklist & flashcards.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="tracks" class="section tracks" aria-labelledby="tracks-title">
+    <div class="section-head">
+      <h2 id="tracks-title">Choose a Focus Track</h2>
+      <p>Lean into what excites you. Each track complements the core roadmap.</p>
+    </div>
+    <div class="track-grid">
+      <article class="track-card reveal">
+        <h3>Platform Engineering</h3>
+        <p>Internal developer platforms, golden paths, self-service and paved roads for delivery.</p>
+        <ul class="ticks"><li>Backstage</li><li>Argo CD</li><li>Crossplane</li></ul>
+      </article>
+      <article class="track-card reveal">
+        <h3>Site Reliability (SRE)</h3>
+        <p>SLIs/SLOs, capacity planning, error budgets, reliability automation.</p>
+        <ul class="ticks"><li>SLOs</li><li>GameDays</li><li>Chaos</li></ul>
+      </article>
+      <article class="track-card reveal">
+        <h3>Security & Compliance</h3>
+        <p>Shift-left security, policies, secrets, audits for regulated environments.</p>
+        <ul class="ticks"><li>OPA</li><li>Kyverno</li><li>Vault</li></ul>
+      </article>
+      <article class="track-card reveal">
+        <h3>Data & Stateful</h3>
+        <p>K8s for databases, data pipelines, backups, and persistent workloads.</p>
+        <ul class="ticks"><li>Operators</li><li>Backup</li><li>DR</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="milestones" class="section milestones" aria-labelledby="milestones-title">
+    <div class="section-head">
+      <h2 id="milestones-title">Key Milestones</h2>
+      <p>Track progress with tangible outcomes.</p>
+    </div>
+    <div class="milestone-wrap">
+      <div class="milestone reveal">
+        <span class="m-emoji" aria-hidden="true">🚀</span>
+        <h4>Prod-Ready Deployment</h4>
+        <p>Zero-downtime rollout + fast rollback verified.</p>
+      </div>
+      <div class="milestone reveal">
+        <span class="m-emoji" aria-hidden="true">🛡️</span>
+        <h4>Policy as Code</h4>
+        <p>Critical controls enforced with OPA/Gatekeeper.</p>
+      </div>
+      <div class="milestone reveal">
+        <span class="m-emoji" aria-hidden="true">📈</span>
+        <h4>Observability Dashboards</h4>
+        <p>Latency, saturation, errors, and SLOs visualized.</p>
+      </div>
+      <div class="milestone reveal">
+        <span class="m-emoji" aria-hidden="true">🧪</span>
+        <h4>Disaster Recovery Drill</h4>
+        <p>Backup/restore tested with RTO/RPO targets.</p>
       </div>
     </div>
-  </div>
 
-  <script src="script.js" defer></script>
+    <div class="progress-wrap reveal">
+      <label for="progress">Your Roadmap Progress</label>
+      <div class="progress">
+        <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+      </div>
+      <div class="progress-controls">
+        <button class="btn btn-ghost" data-inc="-10">-10%</button>
+        <button class="btn btn-primary" data-inc="10">+10%</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <h2 id="faq-title">FAQ</h2>
+      <p>Quick answers for common questions.</p>
+    </div>
+    <details class="reveal">
+      <summary>Do I need cloud provider access for this roadmap?</summary>
+      <p>No. You can begin with local clusters (kind/minikube). Later, explore managed K8s (GKE/EKS/AKS) for real cloud patterns.</p>
+    </details>
+    <details class="reveal">
+      <summary>How much coding is required?</summary>
+      <p>Enough to read logs, write simple services, and automate tasks (Bash/YAML, some Python/Go helpful).</p>
+    </details>
+    <details class="reveal">
+      <summary>What about certifications?</summary>
+      <p>CKA/CKAD are valuable after you’ve done Phases 1–4 with hands-on practice.</p>
+    </details>
+  </section>
+
+  <footer class="site-footer">
+    <p>Built with ❤️ for DevOps learners. Bright colors, smooth motion, and a pragmatic path to Kubernetes mastery.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
 </body>
 </html>

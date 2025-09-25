@@ -1,15 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DevOps Mastery Roadmap — Kubernetes Edition</title>
+  <title>DevOps Mastery — Kubernetes Roadmap</title>
+  <meta name="description" content="A practical DevOps + Kubernetes roadmap with tasks, quizzes, flashcards, progress tracking, and a study plan generator."/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Decorative animated background -->
+  <!-- Background -->
   <div class="bg">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -17,37 +18,68 @@
     <div class="grid"></div>
   </div>
 
+  <!-- Header -->
   <header class="site-header" role="banner">
-    <a href="#" class="brand" aria-label="DevOps Mastery Home">
+    <!-- Single, valid anchor for brand -->
+    <a href="#hero" class="brand" aria-label="DevOps Mastery Home">
       <span class="logo">
-        <!-- Simple logo: Kubernetes hex with D -->
-        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l24 14v30L32 61 8 47V17L32 3z" class="hex"></path><text x="32" y="40" text-anchor="middle" class="logo-text">D</text></svg>
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 3l24 14v30L32 61 8 47V17L32 3z" class="hex"></path>
+          <text x="32" y="40" text-anchor="middle" class="logo-text">D</text>
+        </svg>
       </span>
       <span class="brand-text">DevOps Mastery</span>
     </a>
+
     <nav class="site-nav" role="navigation" aria-label="Primary">
-      <button class="nav-toggle" aria-expanded="false" aria-controls="navList"><span class="sr-only">Toggle menu</span><div class="bars"></div></button>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navList">
+        <span class="sr-only">Toggle menu</span><div class="bars"></div>
+      </button>
       <ul id="navList">
         <li><a href="#hero">Home</a></li>
         <li><a href="#roadmap">Roadmap</a></li>
-        <li><a href="#tracks">Skill Tracks</a></li>
-        <li><a href="#milestones">Milestones</a></li>
+        <li><a href="#learn-tools">Learn Tools</a></li>
+        <li><a href="#study">Study Plan</a></li>
+        <li><a href="#flashcards">Flashcards</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#notes">Notes</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
-    <button id="themeToggle" class="theme-toggle" aria-pressed="false" title="Toggle theme">🌓</button>
+
+    <div class="header-actions">
+      <button id="exportBtn" class="btn btn-ghost" title="Export progress">Export</button>
+      <label for="importInput" class="btn btn-ghost" title="Import progress" role="button" tabindex="0">Import</label>
+      <input id="importInput" type="file" accept="application/json" hidden />
+      <button id="themeToggle" class="theme-toggle" aria-pressed="false" title="Toggle theme">🌓</button>
+    </div>
   </header>
 
+  <!-- Hero -->
   <main id="hero" class="hero" role="main">
     <div class="hero-inner">
       <h1><span class="accent">DevOps</span> Mastery<br /><span class="sub">Kubernetes Roadmap</span></h1>
       <p class="lead">
-        A clear, practical path from fundamentals to production-grade Kubernetes. Bright visuals, gentle animations, and an opinionated sequence built by practitioners.
+        A clear path from foundations to production Kubernetes—now with tasks, progress tracking, study planner, quizzes, and flashcards.
       </p>
-      <div class="cta-group">
-        <a class="btn btn-primary" href="#roadmap">Explore Roadmap</a>
-        <a class="btn btn-ghost" href="#tracks">Pick a Track</a>
+
+      <div class="cta-wrap">
+        <div class="filter-bar">
+          <input id="searchInput" class="search" type="search" placeholder="Search phases, tasks, topics  (press /)" aria-label="Search roadmap" />
+          <div class="tag-filter" role="group" aria-label="Difficulty filter">
+            <button class="chip chip-active" data-tag="all">All</button>
+            <button class="chip" data-tag="Beginner">Beginner</button>
+            <button class="chip" data-tag="Intermediate">Intermediate</button>
+            <button class="chip" data-tag="Advanced">Advanced</button>
+          </div>
+        </div>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="#roadmap">Explore Roadmap</a>
+          <a class="btn btn-ghost" href="#study">Make Study Plan</a>
+          <button class="btn btn-ghost" id="helpBtn" title="Keyboard shortcuts">?</button>
+        </div>
       </div>
+
       <div class="hero-stats" aria-label="Quick stats">
         <div class="stat">
           <div class="stat-number" data-count="8">0</div>
@@ -63,307 +95,397 @@
         </div>
       </div>
     </div>
+
     <div class="floating-kube" aria-hidden="true">
-      <!-- Minimal Kubernetes-like glyph -->
-      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" class="kube-ring"></circle><path d="M50 16 L62 50 L50 84 L38 50 Z" class="kube-sail"></path></svg>
+      <svg viewBox="0 0 100 100" focusable="false"><circle cx="50" cy="50" r="38" class="kube-ring"></circle><path d="M50 16 L62 50 L50 84 L38 50 Z" class="kube-sail"></path></svg>
     </div>
     <a href="#roadmap" class="scroll-indicator" aria-label="Scroll to roadmap"><span></span></a>
   </main>
 
+  <!-- Roadmap -->
   <section id="roadmap" class="section roadmap" aria-labelledby="roadmap-title">
     <div class="section-head">
       <h2 id="roadmap-title">Roadmap Overview</h2>
-      <p>Follow these phases in order. Each phase lists goals, hands-on tasks, and typical duration.</p>
+      <p>Phases include difficulty tags, tasks with checkboxes (saved locally), and quick bookmarks. Use search and filters above.</p>
     </div>
 
-    <ol class="timeline">
+    <ol id="timeline" class="timeline">
       <!-- Phase 1 -->
-      <li class="timeline-item reveal">
+      <li class="timeline-item reveal" data-tags="Beginner">
         <div class="dot"></div>
-        <div class="card">
+        <article class="card">
           <header>
             <span class="badge">Phase 1</span>
-            <h3>Foundations: Linux · Git · Networking</h3>
+            <h3>Foundations: Linux · Git · Networking <span class="tag">Beginner</span></h3>
             <span class="eta">1–2 weeks</span>
+            <button class="bookmark" title="Bookmark this phase" aria-label="Bookmark Phase 1">☆</button>
           </header>
-          <p>Master shell basics, files/permissions, services, systemd; get fluent with Git (branches, PRs, rebases); understand TCP/IP, DNS, HTTP, SSL/TLS.</p>
-          <ul class="chips">
-            <li>Linux CLI</li><li>Git Flow</li><li>SSH</li><li>HTTP/DNS</li>
-          </ul>
+          <p>
+            Master shell basics, permissions, services, <mark data-def="systemd: init system that manages services">systemd</mark>;
+            get fluent with Git; understand TCP/IP, DNS, HTTP, TLS.
+          </p>
+          <ul class="chips"><li>Linux CLI</li><li>Git Flow</li><li>SSH</li><li>HTTP/DNS</li></ul>
           <footer><button class="more" data-target="f1">See tasks</button></footer>
           <div id="f1" class="drawer">
-            <ul>
-              <li>Provision a Linux VM, secure with SSH keys.</li>
-              <li>Host a static site with Nginx + systemd service.</li>
-              <li>Create a Git repo; branch → PR → review → merge.</li>
-              <li>Packet trace: curl + tcpdump + openssl s_client.</li>
+            <ul class="tasklist" data-phase="1">
+              <li><label><input type="checkbox" /> Provision a Linux VM; secure with SSH keys.</label></li>
+              <li><label><input type="checkbox" /> Host a static site with Nginx + systemd service.</label></li>
+              <li><label><input type="checkbox" /> Create a Git repo; branch → PR → review → merge.</label></li>
+              <li><label><input type="checkbox" /> Trace a request: curl + tcpdump + openssl s_client.</label></li>
             </ul>
           </div>
-        </div>
+        </article>
       </li>
 
       <!-- Phase 2 -->
-      <li class="timeline-item reveal">
+      <li class="timeline-item reveal" data-tags="Beginner,Intermediate">
         <div class="dot"></div>
-        <div class="card">
+        <article class="card">
           <header>
             <span class="badge">Phase 2</span>
-            <h3>Containers: Docker & Images</h3>
+            <h3>Containers: Docker & Images <span class="tag">Beginner–Intermediate</span></h3>
             <span class="eta">1–2 weeks</span>
+            <button class="bookmark" title="Bookmark this phase" aria-label="Bookmark Phase 2">☆</button>
           </header>
           <p>Build, tag, push images; multi-stage builds; basic security (non-root, minimal base); compose for local stacks.</p>
-          <ul class="chips">
-            <li>Dockerfile</li><li>Compose</li><li>Registry</li>
-          </ul>
+          <ul class="chips"><li>Dockerfile</li><li>Compose</li><li>Registry</li></ul>
           <footer><button class="more" data-target="f2">See tasks</button></footer>
           <div id="f2" class="drawer">
-            <ul>
-              <li>Containerize a web app with healthcheck.</li>
-              <li>Multi-stage image &lt; 120MB.</li>
-              <li>Run app + DB via docker compose.</li>
+            <ul class="tasklist" data-phase="2">
+              <li><label><input type="checkbox" /> Containerize a web app with healthcheck.</label></li>
+              <li><label><input type="checkbox" /> Multi-stage image &lt; 120MB.</label></li>
+              <li><label><input type="checkbox" /> Run app + DB via docker compose.</label></li>
             </ul>
           </div>
-        </div>
+        </article>
       </li>
 
       <!-- Phase 3 -->
-      <li class="timeline-item reveal">
+      <li class="timeline-item reveal" data-tags="Intermediate">
         <div class="dot"></div>
-        <div class="card">
+        <article class="card">
           <header>
             <span class="badge">Phase 3</span>
-            <h3>Kubernetes Core</h3>
+            <h3>Kubernetes Core <span class="tag">Intermediate</span></h3>
             <span class="eta">2–3 weeks</span>
+            <button class="bookmark" title="Bookmark this phase" aria-label="Bookmark Phase 3">☆</button>
           </header>
           <p>Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, Probes, and basic scheduling. Learn kubectl fluently.</p>
-          <ul class="chips">
-            <li>kubectl</li><li>Deployments</li><li>Ingress</li>
-          </ul>
+          <ul class="chips"><li>kubectl</li><li>Deployments</li><li>Ingress</li></ul>
           <footer><button class="more" data-target="f3">See tasks</button></footer>
           <div id="f3" class="drawer">
-            <ul>
-              <li>Minikube/kind cluster; deploy rolling updates.</li>
-              <li>Blue/Green via separate Deployments + Ingress.</li>
-              <li>Probes & resource requests/limits.</li>
+            <ul class="tasklist" data-phase="3">
+              <li><label><input type="checkbox" /> Create a kind/minikube cluster; roll a Deployment update.</label></li>
+              <li><label><input type="checkbox" /> Blue/Green via two Deployments + Ingress switch.</label></li>
+              <li><label><input type="checkbox" /> Probes & resource requests/limits.</label></li>
             </ul>
           </div>
-        </div>
+        </article>
       </li>
 
       <!-- Phase 4 -->
-      <li class="timeline-item reveal">
+      <li class="timeline-item reveal" data-tags="Intermediate">
         <div class="dot"></div>
-        <div class="card">
+        <article class="card">
           <header>
             <span class="badge">Phase 4</span>
-            <h3>CI/CD & GitOps</h3>
+            <h3>CI/CD & GitOps <span class="tag">Intermediate</span></h3>
             <span class="eta">1–2 weeks</span>
+            <button class="bookmark" title="Bookmark this phase" aria-label="Bookmark Phase 4">☆</button>
           </header>
-          <p>Automate builds/tests; push to registry; deploy to cluster via pipelines or GitOps (Argo CD/Flux).</p>
-          <ul class="chips">
-            <li>CI Pipelines</li><li>GitOps</li><li>Argo CD</li>
-          </ul>
+          <p>Automate builds/tests; push to registry; deploy via pipelines or GitOps (Argo CD/Flux).</p>
+          <ul class="chips"><li>CI Pipelines</li><li>GitOps</li><li>Argo CD</li></ul>
           <footer><button class="more" data-target="f4">See tasks</button></footer>
           <div id="f4" class="drawer">
-            <ul>
-              <li>Build & scan image on PR.</li>
-              <li>Auto-deploy on tag to dev namespace.</li>
-              <li>Argo CD sync strategy & rollback.</li>
+            <ul class="tasklist" data-phase="4">
+              <li><label><input type="checkbox" /> Build & scan image on PR.</label></li>
+              <li><label><input type="checkbox" /> Auto-deploy on tag to dev namespace.</label></li>
+              <li><label><input type="checkbox" /> Argo CD sync strategy & rollback.</label></li>
             </ul>
           </div>
-        </div>
+        </article>
       </li>
 
       <!-- Phase 5 -->
-      <li class="timeline-item reveal">
+      <li class="timeline-item reveal" data-tags="Intermediate,Advanced">
         <div class="dot"></div>
-        <div class="card">
+        <article class="card">
           <header>
             <span class="badge">Phase 5</span>
-            <h3>Observability</h3>
+            <h3>Observability <span class="tag">Intermediate–Advanced</span></h3>
             <span class="eta">1 week</span>
+            <button class="bookmark" title="Bookmark this phase" aria-label="Bookmark Phase 5">☆</button>
           </header>
           <p>Metrics, logs, traces. Instrument apps; set SLOs and alerts; dashboards for saturation & errors.</p>
-          <ul class="chips">
-            <li>Prometheus</li><li>Grafana</li><li>OpenTelemetry</li>
-          </ul>
+          <ul class="chips"><li>Prometheus</li><li>Grafana</li><li>OpenTelemetry</li></ul>
           <footer><button class="more" data-target="f5">See tasks</button></footer>
           <div id="f5" class="drawer">
-            <ul>
-              <li>Prometheus scraping & recording rules.</li>
-              <li>Grafana dashboards: latency, error rate.</li>
-              <li>Centralized logs; trace one request E2E.</li>
+            <ul class="tasklist" data-phase="5">
+              <li><label><input type="checkbox" /> Prometheus scraping & recording rules.</label></li>
+              <li><label><input type="checkbox" /> Grafana dashboards: latency, error rate.</label></li>
+              <li><label><input type="checkbox" /> Centralized logs; trace a request end-to-end.</label></li>
             </ul>
           </div>
-        </div>
+        </article>
       </li>
 
       <!-- Phase 6 -->
-      <li class="timeline-item reveal">
+      <li class="timeline-item reveal" data-tags="Advanced">
         <div class="dot"></div>
-        <div class="card">
+        <article class="card">
           <header>
             <span class="badge">Phase 6</span>
-            <h3>Security & Policy</h3>
+            <h3>Security & Policy <span class="tag">Advanced</span></h3>
             <span class="eta">1 week</span>
+            <button class="bookmark" title="Bookmark this phase" aria-label="Bookmark Phase 6">☆</button>
           </header>
           <p>RBAC, NetworkPolicies, image scanning, secret management, and policy as code.</p>
-          <ul class="chips">
-            <li>RBAC</li><li>OPA/Gatekeeper</li><li>NetworkPolicy</li>
-          </ul>
+          <ul class="chips"><li>RBAC</li><li>OPA/Gatekeeper</li><li>NetworkPolicy</li></ul>
           <footer><button class="more" data-target="f6">See tasks</button></footer>
           <div id="f6" class="drawer">
-            <ul>
-              <li>Namespace-scoped RBAC for teams.</li>
-              <li>Deny privileged containers policy.</li>
-              <li>Zero-trust ingress/egress rules.</li>
+            <ul class="tasklist" data-phase="6">
+              <li><label><input type="checkbox" /> Namespace-scoped RBAC for teams.</label></li>
+              <li><label><input type="checkbox" /> Deny privileged containers policy.</label></li>
+              <li><label><input type="checkbox" /> Zero-trust ingress/egress rules.</label></li>
             </ul>
           </div>
-        </div>
+        </article>
       </li>
 
       <!-- Phase 7 -->
-      <li class="timeline-item reveal">
+      <li class="timeline-item reveal" data-tags="Advanced">
         <div class="dot"></div>
-        <div class="card">
+        <article class="card">
           <header>
             <span class="badge">Phase 7</span>
-            <h3>Stateful & Advanced K8s</h3>
+            <h3>Stateful & Advanced K8s <span class="tag">Advanced</span></h3>
             <span class="eta">2 weeks</span>
+            <button class="bookmark" title="Bookmark this phase" aria-label="Bookmark Phase 7">☆</button>
           </header>
           <p>StatefulSets, StorageClasses, Operators, HPA/Autoscaling, and multi-cluster patterns.</p>
-          <ul class="chips">
-            <li>StatefulSet</li><li>HPA/VPA</li><li>Operators</li>
-          </ul>
+          <ul class="chips"><li>StatefulSet</li><li>HPA/VPA</li><li>Operators</li></ul>
           <footer><button class="more" data-target="f7">See tasks</button></footer>
           <div id="f7" class="drawer">
-            <ul>
-              <li>DB via StatefulSet + PVCs.</li>
-              <li>HPA by CPU + custom metrics.</li>
-              <li>Backup/restore strategy test.</li>
+            <ul class="tasklist" data-phase="7">
+              <li><label><input type="checkbox" /> DB via StatefulSet + PVCs.</label></li>
+              <li><label><input type="checkbox" /> HPA by CPU + custom metrics.</label></li>
+              <li><label><input type="checkbox" /> Backup/restore strategy test.</label></li>
             </ul>
           </div>
-        </div>
+        </article>
       </li>
 
       <!-- Phase 8 -->
-      <li class="timeline-item reveal">
+      <li class="timeline-item reveal" data-tags="Beginner,Intermediate">
         <div class="dot"></div>
-        <div class="card">
+        <article class="card">
           <header>
             <span class="badge">Phase 8</span>
-            <h3>Portfolio & Interviews</h3>
+            <h3>Portfolio & Interviews <span class="tag">Beginner–Intermediate</span></h3>
             <span class="eta">Ongoing</span>
+            <button class="bookmark" title="Bookmark this phase" aria-label="Bookmark Phase 8">☆</button>
           </header>
           <p>Document learnings, build a public repo, write postmortems, and practice scenarios.</p>
-          <ul class="chips">
-            <li>Case Studies</li><li>Runbooks</li><li>Mock Drills</li>
-          </ul>
+          <ul class="chips"><li>Case Studies</li><li>Runbooks</li><li>Mock Drills</li></ul>
           <footer><button class="more" data-target="f8">See tasks</button></footer>
           <div id="f8" class="drawer">
-            <ul>
-              <li>Public repo with IaC + K8s manifests.</li>
-              <li>Incident simulation & blameless postmortem.</li>
-              <li>Interview checklist & flashcards.</li>
+            <ul class="tasklist" data-phase="8">
+              <li><label><input type="checkbox" /> Public repo with IaC + K8s manifests.</label></li>
+              <li><label><input type="checkbox" /> Incident simulation & blameless postmortem.</label></li>
+              <li><label><input type="checkbox" /> Interview checklist & flashcards.</label></li>
             </ul>
           </div>
-        </div>
+        </article>
       </li>
     </ol>
-  </section>
-
-  <section id="tracks" class="section tracks" aria-labelledby="tracks-title">
-    <div class="section-head">
-      <h2 id="tracks-title">Choose a Focus Track</h2>
-      <p>Lean into what excites you. Each track complements the core roadmap.</p>
-    </div>
-    <div class="track-grid">
-      <article class="track-card reveal">
-        <h3>Platform Engineering</h3>
-        <p>Internal developer platforms, golden paths, self-service and paved roads for delivery.</p>
-        <ul class="ticks"><li>Backstage</li><li>Argo CD</li><li>Crossplane</li></ul>
-      </article>
-      <article class="track-card reveal">
-        <h3>Site Reliability (SRE)</h3>
-        <p>SLIs/SLOs, capacity planning, error budgets, reliability automation.</p>
-        <ul class="ticks"><li>SLOs</li><li>GameDays</li><li>Chaos</li></ul>
-      </article>
-      <article class="track-card reveal">
-        <h3>Security & Compliance</h3>
-        <p>Shift-left security, policies, secrets, audits for regulated environments.</p>
-        <ul class="ticks"><li>OPA</li><li>Kyverno</li><li>Vault</li></ul>
-      </article>
-      <article class="track-card reveal">
-        <h3>Data & Stateful</h3>
-        <p>K8s for databases, data pipelines, backups, and persistent workloads.</p>
-        <ul class="ticks"><li>Operators</li><li>Backup</li><li>DR</li></ul>
-      </article>
-    </div>
-  </section>
-
-  <section id="milestones" class="section milestones" aria-labelledby="milestones-title">
-    <div class="section-head">
-      <h2 id="milestones-title">Key Milestones</h2>
-      <p>Track progress with tangible outcomes.</p>
-    </div>
-    <div class="milestone-wrap">
-      <div class="milestone reveal">
-        <span class="m-emoji" aria-hidden="true">🚀</span>
-        <h4>Prod-Ready Deployment</h4>
-        <p>Zero-downtime rollout + fast rollback verified.</p>
-      </div>
-      <div class="milestone reveal">
-        <span class="m-emoji" aria-hidden="true">🛡️</span>
-        <h4>Policy as Code</h4>
-        <p>Critical controls enforced with OPA/Gatekeeper.</p>
-      </div>
-      <div class="milestone reveal">
-        <span class="m-emoji" aria-hidden="true">📈</span>
-        <h4>Observability Dashboards</h4>
-        <p>Latency, saturation, errors, and SLOs visualized.</p>
-      </div>
-      <div class="milestone reveal">
-        <span class="m-emoji" aria-hidden="true">🧪</span>
-        <h4>Disaster Recovery Drill</h4>
-        <p>Backup/restore tested with RTO/RPO targets.</p>
-      </div>
-    </div>
 
     <div class="progress-wrap reveal">
-      <label for="progress">Your Roadmap Progress</label>
-      <div class="progress">
+      <label for="progressBar">Your Roadmap Progress</label>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div id="progressBar" class="progress-bar" style="width: 0%"></div>
       </div>
+      <div class="progress-legend">
+        <span id="progressCount">0</span> / <span id="progressTotal">0</span> tasks completed
+      </div>
       <div class="progress-controls">
-        <button class="btn btn-ghost" data-inc="-10">-10%</button>
-        <button class="btn btn-primary" data-inc="10">+10%</button>
+        <button class="btn btn-ghost" id="resetProgress">Reset Progress</button>
+        <button class="btn btn-ghost" id="showBookmarks">Show Bookmarks</button>
       </div>
     </div>
   </section>
 
-  <section id="faq" class="section faq" aria-labelledby="faq-title">
+  <!-- Learn Tools -->
+  <section id="learn-tools" class="section tracks" aria-labelledby="tools-title">
     <div class="section-head">
-      <h2 id="faq-title">FAQ</h2>
-      <p>Quick answers for common questions.</p>
+      <h2 id="tools-title">Learn the Tools</h2>
+      <p>Quick kubectl cheatsheet, common YAML patterns, and links for practice labs.</p>
     </div>
-    <details class="reveal">
-      <summary>Do I need cloud provider access for this roadmap?</summary>
-      <p>No. You can begin with local clusters (kind/minikube). Later, explore managed K8s (GKE/EKS/AKS) for real cloud patterns.</p>
-    </details>
-    <details class="reveal">
-      <summary>How much coding is required?</summary>
-      <p>Enough to read logs, write simple services, and automate tasks (Bash/YAML, some Python/Go helpful).</p>
-    </details>
-    <details class="reveal">
-      <summary>What about certifications?</summary>
-      <p>CKA/CKAD are valuable after you’ve done Phases 1–4 with hands-on practice.</p>
-    </details>
+
+    <div class="tool-grid">
+      <article class="tool-card reveal">
+        <h3>kubectl Cheatsheet</h3>
+        <pre class="code" id="cheatsheet" aria-label="kubectl cheatsheet">
+kubectl get pods -A
+kubectl describe pod &lt;name&gt; -n &lt;ns&gt;
+kubectl logs -f &lt;pod&gt; -n &lt;ns&gt;
+kubectl apply -f deploy.yaml
+kubectl rollout restart deploy/&lt;name&gt; -n &lt;ns&gt;
+kubectl get events --sort-by=.metadata.creationTimestamp
+kubectl top pods -n &lt;ns&gt;
+        </pre>
+        <button class="btn btn-primary" id="copyCheat">Copy Cheatsheet</button>
+      </article>
+
+      <article class="tool-card reveal">
+        <h3>Practice Labs</h3>
+        <ul class="ticks">
+          <li>kind/minikube: local cluster</li>
+          <li>Blue/Green via two Deployments</li>
+          <li>HPA with CPU metrics</li>
+          <li>NetworkPolicy deny-by-default</li>
+        </ul>
+        <p class="muted">Use these topics to build hands-on labs; track them as tasks above.</p>
+      </article>
+
+      <article class="tool-card reveal">
+        <h3>Glossary</h3>
+        <p>Hover or tap terms with dotted underline to see definitions. Example:
+          <mark data-def="Reconciliation loop: controller brings actual state to desired state">controller reconciliation</mark>.
+        </p>
+      </article>
+    </div>
   </section>
+
+  <!-- Study Plan -->
+  <section id="study" class="section milestones" aria-labelledby="study-title">
+    <div class="section-head">
+      <h2 id="study-title">Generate Your Study Plan</h2>
+      <p>Enter hours per week and we’ll estimate a weekly schedule across phases. You can tweak and save it.</p>
+    </div>
+
+    <div class="study-grid">
+      <div class="study-card reveal">
+        <label for="hours">Hours per week</label>
+        <input id="hours" type="range" min="3" max="30" value="8" />
+        <div><span id="hoursVal">8</span> hrs/week</div>
+
+        <label for="pace">Pace</label>
+        <select id="pace">
+          <option value="balanced">Balanced</option>
+          <option value="fast">Fast</option>
+          <option value="deep">Deep Learning</option>
+        </select>
+
+        <button class="btn btn-primary" id="genPlan">Generate Plan</button>
+      </div>
+
+      <div class="study-card reveal">
+        <h3>Your Plan</h3>
+        <ol id="planList" class="plan-list" aria-live="polite"></ol>
+        <div class="plan-actions">
+          <button class="btn btn-ghost" id="savePlan">Save Plan</button>
+          <button class="btn btn-ghost" id="clearPlan">Clear Plan</button>
+          <button class="btn btn-ghost" id="printPlan">Print</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flashcards -->
+  <section id="flashcards" class="section" aria-labelledby="flashcards-title">
+    <div class="section-head">
+      <h2 id="flashcards-title">Flashcards</h2>
+      <p>Flip to reveal. Use ←/→ to navigate.</p>
+    </div>
+
+    <div class="flash-wrap">
+      <button class="btn btn-ghost" id="prevCard" aria-label="Previous card">←</button>
+      <div class="flash-card reveal" id="flashCard" tabindex="0" aria-live="polite" aria-label="Flashcard">Loading…</div>
+      <button class="btn btn-ghost" id="nextCard" aria-label="Next card">→</button>
+    </div>
+    <div class="flash-actions">
+      <button class="btn btn-primary" id="flipCard">Flip</button>
+      <button class="btn btn-ghost" id="shuffleCards">Shuffle</button>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="section faq" aria-labelledby="quiz-title">
+    <div class="section-head">
+      <h2 id="quiz-title">Quick Quiz</h2>
+      <p>Assess your understanding. You’ll get instant feedback.</p>
+    </div>
+
+    <form id="quizForm" class="quiz-grid reveal" novalidate>
+      <fieldset class="quiz-item">
+        <legend>1) Which resource exposes a Deployment to external traffic?</legend>
+        <label><input type="radio" name="q1" value="a" /> ConfigMap</label>
+        <label><input type="radio" name="q1" value="b" /> Service</label>
+        <label><input type="radio" name="q1" value="c" /> Secret</label>
+        <label><input type="radio" name="q1" value="d" /> Job</label>
+        <div class="feedback" data-for="q1"></div>
+      </fieldset>
+
+      <fieldset class="quiz-item">
+        <legend>2) What does a liveness probe verify?</legend>
+        <label><input type="radio" name="q2" value="a" /> Container’s readiness for traffic</label>
+        <label><input type="radio" name="q2" value="b" /> Container’s ability to serve HTTP/2 only</label>
+        <label><input type="radio" name="q2" value="c" /> Whether to restart a non-responsive container</label>
+        <label><input type="radio" name="q2" value="d" /> Node’s available CPU</label>
+        <div class="feedback" data-for="q2"></div>
+      </fieldset>
+
+      <fieldset class="quiz-item">
+        <legend>3) Which policy limits pod egress traffic?</legend>
+        <label><input type="radio" name="q3" value="a" /> LimitRange</label>
+        <label><input type="radio" name="q3" value="b" /> ResourceQuota</label>
+        <label><input type="radio" name="q3" value="c" /> NetworkPolicy</label>
+        <label><input type="radio" name="q3" value="d" /> PodDisruptionBudget</label>
+        <div class="feedback" data-for="q3"></div>
+      </fieldset>
+
+      <div class="quiz-actions">
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <span id="quizScore" class="muted"></span>
+      </div>
+    </form>
+  </section>
+
+  <!-- Notes -->
+  <section id="notes" class="section" aria-labelledby="notes-title">
+    <div class="section-head">
+      <h2 id="notes-title">Notes</h2>
+      <p>Jot down ideas or commands. Autosaves to your browser. Press <kbd>n</kbd> to focus.</p>
+    </div>
+    <div class="notes-wrap">
+      <textarea id="notesArea" rows="8" placeholder="Write your notes here…"></textarea>
+      <div class="notes-actions">
+        <button class="btn btn-ghost" id="clearNotes">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Help Modal -->
+  <dialog id="helpDialog">
+    <form method="dialog" class="dialog-card">
+      <h3>Shortcuts & Tips</h3>
+      <ul class="ticks">
+        <li><kbd>/</kbd> Focus search</li>
+        <li><kbd>n</kbd> Focus notes</li>
+        <li><kbd>?</kbd> Open this help</li>
+        <li>Tasks, bookmarks, plan, notes persist in this browser</li>
+        <li>Export/Import to move your progress</li>
+      </ul>
+      <div class="dialog-actions">
+        <button class="btn btn-primary">Close</button>
+      </div>
+    </form>
+  </dialog>
 
   <footer class="site-footer">
     <p>Built with ❤️ for DevOps learners. Bright colors, smooth motion, and a pragmatic path to Kubernetes mastery.</p>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
